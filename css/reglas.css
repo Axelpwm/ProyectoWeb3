@@ -1,0 +1,9 @@
+
+/* reglas.css - Media Queries y reglas responsivas específicas */
+@media (max-width: 991.98px){
+  .gallery .g-item{ grid-column: span 6; }
+}
+@media (max-width: 575.98px){
+  .gallery .g-item{ grid-column: span 12; }
+  .shape-card{ clip-path: none; } /* Simplifica en móviles */
+}

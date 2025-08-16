@@ -1,0 +1,115 @@
+
+// styles.scss - Preprocesador SCSS
+// Variables
+$primary: #0ea5e9;
+$secondary: #2dd4bf;
+$dark: #0f172a;
+$light: #f8fafc;
+$accent: #22c55e;
+$radius: 1.25rem;
+
+// Función simple para calcular sombra basada en elevación
+@function elevation($z) {
+  @return 0 $z*1px $z*4px rgba(0,0,0,.15);
+}
+
+// Mixin para botón
+@mixin btn($bg) {
+  background: $bg;
+  color: #fff;
+  padding: .75rem 1.25rem;
+  border-radius: $radius;
+  border: 0;
+  transition: transform .2s ease, box-shadow .2s ease;
+  &:hover { transform: translateY(-2px); box-shadow: elevation(2); }
+}
+
+// Reset/Utilidades
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif; color: $dark; background: $light; }
+a { text-decoration: none; }
+
+// Navbar
+.navbar-brand span { color: $primary; }
+.navbar { box-shadow: elevation(1); }
+
+// Hero con video/imagen de fondo
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-align: center;
+  .media-bg {
+    position: absolute; inset: 0; overflow: hidden;
+    img, video { width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    h1 { font-weight: 800; font-size: clamp(2rem, 4vw, 4rem); }
+    p { max-width: 60ch; margin-inline: auto; }
+    .cta { @include btn($secondary); margin-top: 1rem; }
+  }
+}
+
+// Divisores Clip-Path
+.divider-wave { position: relative; height: 90px; background: linear-gradient(180deg, transparent 0, transparent 50%, $light 50%, $light 100%);
+  &::before {
+    content:""; position:absolute; inset:0 0 auto 0; height:120px; background:$light;
+    clip-path: polygon(0 70%, 10% 80%, 20% 70%, 30% 80%, 40% 70%, 50% 80%, 60% 70%, 70% 80%, 80% 70%, 90% 80%, 100% 70%, 100% 100%, 0 100%);
+  }
+}
+.shape-card {
+  background: #fff; border-radius: $radius; box-shadow: elevation(1); padding: 1.25rem;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+}
+
+// Sección iconográfica
+.iconos {
+  .icon-card {
+    @extend .shape-card;
+    text-align: center;
+    i { font-size: 2rem; color: $primary; }
+    h5 { margin-top: .5rem; }
+  }
+}
+
+// Galería fotográfica
+.gallery {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(12, 1fr);
+  .g-item { grid-column: span 4; border-radius: $radius; overflow: hidden; box-shadow: elevation(1);
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  }
+}
+
+// Tabla de precios
+.pricing {
+  .card { border: 0; border-radius: $radius; box-shadow: elevation(1); }
+  .badge { background: $accent; }
+  .btn-primary { @include btn($primary); }
+}
+
+// Catálogo de productos
+.catalogo .card { border: 0; border-radius: $radius; overflow: hidden; box-shadow: elevation(1);
+  .price { color: $accent; font-weight: 700; }
+}
+
+// Footer
+footer { background: $dark; color: #cbd5e1; padding: 2rem 0; }
+
+// Botón WhatsApp flotante
+.whatsapp-fab {
+  position: fixed; right: 16px; bottom: 16px; width: 56px; height: 56px;
+  background: #25D366; color: #fff; border-radius: 50%; display: grid; place-items: center;
+  box-shadow: elevation(2); z-index: 999;
+}
+
+// Regla de forma usando clip-path
+.blob { background: linear-gradient(135deg, $primary, $secondary); clip-path: circle(40% at 30% 50%); height: 320px; }
+
+// Helper
+.section { padding: 4rem 0; }
+
